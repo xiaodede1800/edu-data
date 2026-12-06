@@ -27,7 +27,7 @@
 | 9 | 业务任务与转人工 | `business-flows-plan.md` | 课程咨询、订单、学习进度、退款、工单、转人工的具体业务规则 | FR-4.2～4.6、FR-6 |
 | 10 | 知识库与运营后台 | `kb-admin-plan.md` | KB/FAQ、流程配置、模型配置、后台账号、审计、指标与轨迹查看 | FR-8、FR-9、FR-10、§10.3 |
 | 11 | 可观测与安全 | `observability-security-plan.md` | trace、结构化日志、指标、限流、PII、审计、提示词注入防护、安全测试 | FR-12、§12 |
-| 12 | 演示页 | `demo-web-plan.md` | 学员对话、SSE、业务对象消息、任务状态面板、来源与反馈 | FR-11、AC-13、AC-29 |
+| 12 | 学员演示页与调试面板 | `demo-web-plan.md` | 学员页（对话/流式/业务对象/反馈）+ 调试面板（意图/任务/槽位/事件/原始响应） | FR-11、AC-11/13/28/29/31 |
 
 ---
 
@@ -47,7 +47,7 @@ foundation
         │           │     └─ business-flows
         │           └─ llm-gateway
         └─ kb-admin（依赖 retrieval、llm-gateway、task-flow 的配置读取接口）
-              └─ demo-web（依赖 session、orchestrator、intent、retrieval、task-flow）
+              └─ demo-web（学员页 + 调试面板，依赖 session、orchestrator、intent、retrieval、task-flow）
 ```
 
 建议顺序：
@@ -156,7 +156,7 @@ foundation
 | AC-08 退款类工单 | business-flows |
 | AC-09 流程切换 | task-flow-engine |
 | AC-10 流程取消 | task-flow-engine |
-| AC-11 业务对象消息 | session-message |
+| AC-11 业务对象消息 | session-message + demo-web |
 | AC-12 意图澄清 | intent-routing |
 | AC-13 流式响应 | session-message + demo-web |
 | AC-14 会话恢复 | session-message |
@@ -173,8 +173,8 @@ foundation
 | AC-25 限流 | observability-security |
 | AC-26 提示词注入 | observability-security + retrieval |
 | AC-27 可观测 | observability-security |
-| AC-28 满意度 | session-message |
-| AC-29 非流式/历史/状态 | session-message |
+| AC-28 满意度 | session-message + demo-web |
+| AC-29 非流式/历史/状态 | session-message + demo-web |
 | AC-30 执行中切换 | task-flow-engine |
 | AC-31 演示权限 | session-message + demo-web |
 | AC-32 服务鉴权 | edudata-integration |
