@@ -15,14 +15,14 @@ python scripts/init_db.py
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 # 终端 2：启动静态站点（CORS 默认允许 5173）
-cd edu-data/docs/design/ui
+cd docs/design/ui
 python -m http.server 5173 --bind 127.0.0.1
 ```
 
 访问：
 
 - 学员登录：<http://127.0.0.1:5173/student-login.html>（账号 1001/1002/1003，访问码 `DEMO-2026`）
-- 后台登录：<http://127.0.0.1:5173/admin-login.html>（`jiangwan / demo2026` 等，见 [src/README.md](../../../../src/README.md)）
+- 后台登录：<http://127.0.0.1:5173/admin-login.html>（`jiangwan / demo2026` 等，见 [src/README.md](../../../src/README.md)）
 
 API 地址默认是 `http://127.0.0.1:8000`；若后端在其他地址，可在 URL 追加 `?apiBase=http://host:port`，或先执行：
 
