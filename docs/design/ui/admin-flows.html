@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>任务流程 · 问津运营后台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-app" data-page="flows" data-title="任务流程">
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="admin-main">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-scroll">
+        <main class="page">
+          <div class="page-head">
+            <div class="page-head-left">
+              <div class="page-kicker">对话 <span class="dot-sep"></span> 任务流程</div>
+              <h1 class="page-title">任务流程</h1>
+              <p class="page-sub">用配置定义槽位、步骤、确认策略与 API 绑定。发布生成版本，执行中的任务使用创建时的版本快照。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-quiet btn-sm" id="allowlist-btn">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-lock"></use></svg>API 允许清单
+              </button>
+              <button class="btn btn-primary btn-sm" id="new-flow" data-gate="flow.edit" data-gate-label="新建流程">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-plus"></use></svg>新建流程
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-strip" aria-label="流程统计">
+            <div class="stat"><div class="stat-label">已发布流程</div><div class="stat-value">5</div><div class="stat-sub">平台级 · 运行中</div></div>
+            <div class="stat"><div class="stat-label">草稿</div><div class="stat-value">1</div><div class="stat-sub">发票信息收集</div></div>
+            <div class="stat"><div class="stat-label">本月发布</div><div class="stat-value">4</div><div class="stat-sub">均通过 Schema 校验</div></div>
+            <div class="stat"><div class="stat-label">任务完成率</div><div class="stat-value">86.2<small>%</small></div><div class="stat-sub">近 7 天 · 进入任务流</div></div>
+          </div>
+
+          <div class="flow-layout">
+            <aside class="panel flow-list-panel" aria-label="流程列表">
+              <div class="panel-head" style="padding-bottom:8px">
+                <div><h2 class="panel-title" style="font-size:12px">流程定义</h2><p class="panel-sub">6 个定义 · 5 个已发布</p></div>
+              </div>
+              <div class="flow-list" id="flow-list"></div>
+            </aside>
+
+            <section class="panel" aria-labelledby="flow-detail-title">
+              <div class="flow-detail-head">
+                <div>
+                  <div class="flow-code" id="flow-code">refund_request</div>
+                  <h2 class="flow-name" id="flow-detail-title">退款申请</h2>
+                  <div class="flow-tags" id="flow-tags"></div>
+                </div>
+                <div class="page-actions flow-toolbar">
+                  <button class="btn btn-quiet btn-sm" id="save-flow" data-gate="flow.edit" data-gate-label="保存流程草稿">保存草稿</button>
+                  <button class="btn btn-sm" id="test-flow" data-gate="flow.edit" data-gate-label="测试流程">
+                    <svg class="i i-sm" aria-hidden="true"><use href="#i-play"></use></svg>测试模式
+                  </button>
+                  <button class="btn btn-primary btn-sm" id="publish-flow" data-gate="flow.publish" data-gate-label="发布流程">发布</button>
+                  <button class="icon-btn" id="flow-more" title="更多操作" aria-label="更多操作">
+                    <svg class="i" aria-hidden="true"><use href="#i-more"></use></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="tabs" role="tablist" aria-label="流程配置分区">
+                <button class="tab is-active" role="tab" aria-selected="true" data-flow-tab="slots" id="tab-slots">槽位 <span class="count" id="slot-count">5</span></button>
+                <button class="tab" role="tab" aria-selected="false" data-flow-tab="steps" id="tab-steps">步骤 <span class="count" id="step-count">10</span></button>
+                <button class="tab" role="tab" aria-selected="false" data-flow-tab="confirm">确认与转人工</button>
+                <button class="tab" role="tab" aria-selected="false" data-flow-tab="json">JSON</button>
+              </div>
+
+              <div class="panel-body" style="padding-top:14px" id="flow-tab-body"></div>
+              <div class="panel-foot">
+                <span class="tiny text-4">API 绑定只能从允许清单选择，防止越权与外联。</span>
+                <button class="btn-link" id="view-allowlist">查看允许清单</button>
+              </div>
+            </section>
+          </div>
+
+          <p class="hint" style="margin-top:20px">新增流程无需修改核心代码；若需要新的业务 API，需先注册适配器。写操作步骤必须配置二次确认策略。</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/admin-flows.js"></script>
+</body>
+</html>

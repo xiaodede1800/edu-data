@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>会话与轨迹 · 问津运营后台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-app" data-page="sessions" data-title="会话与轨迹">
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="admin-main">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-scroll">
+        <main class="page">
+          <div class="page-head">
+            <div class="page-head-left">
+              <div class="page-kicker">对话 <span class="dot-sep"></span> 会话与轨迹</div>
+              <h1 class="page-title">会话与轨迹</h1>
+              <p class="page-sub">按会话号、traceId 或意图检索脱敏对话，定位“识别错、检索错、调用错、生成错”。不提供跨用户旁路。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-quiet btn-sm" id="export-sessions">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-download"></use></svg>导出
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-strip" aria-label="会话统计">
+            <div class="stat"><div class="stat-label">今日会话</div><div class="stat-value">12,480</div><div class="stat-sub">峰值 20:00–21:00</div></div>
+            <div class="stat"><div class="stat-label">平均时长</div><div class="stat-value">8<small>分 12 秒</small></div><div class="stat-sub">含任务型对话</div></div>
+            <div class="stat"><div class="stat-label">转人工</div><div class="stat-value">535</div><div class="stat-sub">创建工单 486 · 无工单 49</div></div>
+            <div class="stat"><div class="stat-label">trace 覆盖</div><div class="stat-value">100<small>%</small></div><div class="stat-sub">每条用户消息一个 traceId</div></div>
+          </div>
+
+          <section class="panel" aria-labelledby="session-list-title">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="session-list-title">对话记录</h2>
+                <p class="panel-sub">用户标识、手机号与订单号在列表中默认脱敏；写操作记录保留业务编号。</p>
+              </div>
+              <div class="row-gap">
+                <span class="badge badge-gold"><span class="dot"></span>只读查看</span>
+              </div>
+            </div>
+            <div class="tabs" role="tablist" aria-label="会话视图">
+              <button class="tab is-active" role="tab" aria-selected="true" data-session-tab="sessions">对话记录 <span class="count">8</span></button>
+              <button class="tab" role="tab" aria-selected="false" data-session-tab="handoffs">转人工记录 <span class="count">5</span></button>
+            </div>
+
+            <div data-session-panel="sessions">
+              <div class="toolbar">
+                <label class="searchbox">
+                  <svg class="i" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <input class="input" id="session-search" type="search" placeholder="搜索会话号、用户或意图" aria-label="搜索会话">
+                </label>
+                <select class="select" id="session-status" aria-label="按会话状态筛选">
+                  <option value="all">全部状态</option>
+                  <option value="active">服务中</option>
+                  <option value="completed">已完成</option>
+                  <option value="closed">已结束</option>
+                  <option value="failed">失败</option>
+                  <option value="expired">已过期</option>
+                </select>
+                <select class="select" id="session-handoff" aria-label="按转人工筛选">
+                  <option value="all">全部转人工</option>
+                  <option value="created">已创建工单</option>
+                  <option value="no_ticket">无工单</option>
+                  <option value="none">未转人工</option>
+                </select>
+                <span class="grow"></span>
+                <span class="tiny text-4" id="session-note">8 条示例数据</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table session-table">
+                  <thead><tr><th>会话 / 用户</th><th>渠道</th><th>意图 / 任务</th><th>状态</th><th>转人工</th><th>时长</th><th>时间</th></tr></thead>
+                  <tbody id="session-body"></tbody>
+                </table>
+              </div>
+              <div class="list-foot">
+                <span>显示 1–8 条，共 12,480 条</span>
+                <div class="pager" aria-label="分页">
+                  <button type="button" aria-label="上一页">‹</button><button type="button" class="is-current">1</button><button type="button">2</button><button type="button">3</button><button type="button">…</button><button type="button" aria-label="下一页">›</button>
+                </div>
+              </div>
+            </div>
+
+            <div data-session-panel="handoffs" hidden>
+              <div class="toolbar">
+                <span class="chip is-active">全部转人工 <span class="n">535</span></span>
+                <span class="chip">已创建工单 <span class="n">486</span></span>
+                <span class="chip">无工单 <span class="n">49</span></span>
+                <span class="grow"></span>
+                <span class="tiny text-4">近 7 天 · 用户标识已脱敏</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>时间</th><th>会话</th><th>用户</th><th>触发原因</th><th>工单</th><th>结果</th></tr></thead>
+                  <tbody id="handoff-body"></tbody>
+                </table>
+              </div>
+              <div class="list-foot">
+                <span>共 535 条转人工记录</span>
+                <div class="pager" aria-label="分页">
+                  <button type="button" aria-label="上一页">‹</button><button type="button" class="is-current">1</button><button type="button">2</button><button type="button">3</button><button type="button" aria-label="下一页">›</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <p class="hint" style="margin-top:20px">调试面板只展示客户端可观测数据；服务端 trace、业务 API 调用日志与模型用量在本页查看。合规删除为逻辑删除并保留审计。</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/admin-sessions.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>审计日志 · 问津运营后台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-app" data-page="audit" data-title="审计日志">
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="admin-main">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-scroll">
+        <main class="page">
+          <div class="page-head">
+            <div class="page-head-left">
+              <div class="page-kicker">系统 <span class="dot-sep"></span> 审计日志</div>
+              <h1 class="page-title">审计日志</h1>
+              <p class="page-sub">记录发布、下架、回滚、流程与模型变更、导入、账号管理与权限拒绝。日志只追加，不可修改，至少保留 1 年。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-quiet btn-sm" id="audit-export">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-download"></use></svg>导出
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-strip" aria-label="审计统计">
+            <div class="stat"><div class="stat-label">今日操作</div><div class="stat-value">42</div><div class="stat-sub">成功 38 · 部分成功 2</div></div>
+            <div class="stat"><div class="stat-label">权限拒绝</div><div class="stat-value" style="color:var(--rose)">1</div><div class="stat-sub">运营尝试发布 FAQ</div></div>
+            <div class="stat"><div class="stat-label">发布 / 回滚</div><div class="stat-value">6</div><div class="stat-sub">知识库 3 · 流程 2 · FAQ 1</div></div>
+            <div class="stat"><div class="stat-label">保留期</div><div class="stat-value">1<small>年</small></div><div class="stat-sub">只读查询 · 不可修改</div></div>
+          </div>
+
+          <section class="panel" aria-labelledby="audit-title">
+            <div class="panel-head">
+              <div><h2 class="panel-title" id="audit-title">后台审计</h2><p class="panel-sub">失败与权限拒绝的尝试同样留痕；点击记录查看变更前后摘要。</p></div>
+              <span class="badge badge-gold"><span class="dot"></span>只读</span>
+            </div>
+            <div class="toolbar">
+              <label class="searchbox">
+                <svg class="i" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input class="input" id="audit-search" type="search" placeholder="搜索操作人、对象或 IP" aria-label="搜索审计日志">
+              </label>
+              <select class="select" id="audit-action" aria-label="按动作筛选"><option value="all">全部动作</option></select>
+              <select class="select" id="audit-result" aria-label="按结果筛选">
+                <option value="all">全部结果</option>
+                <option value="success">成功</option>
+                <option value="partial">部分成功</option>
+                <option value="denied">权限拒绝</option>
+              </select>
+              <span class="grow"></span>
+              <span class="tiny text-4" id="audit-note">9 条示例数据</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>对象</th><th>IP</th><th>结果</th></tr></thead>
+                <tbody id="audit-body"></tbody>
+              </table>
+            </div>
+            <div class="list-foot">
+              <span>显示 1–9 条，共 128 条</span>
+              <div class="pager" aria-label="分页">
+                <button type="button" aria-label="上一页">‹</button><button type="button" class="is-current">1</button><button type="button">2</button><button type="button">3</button><button type="button">…</button><button type="button" aria-label="下一页">›</button>
+              </div>
+            </div>
+          </section>
+
+          <p class="hint" style="margin-top:20px">审计日志记录操作人、时间、对象、变更前后摘要与 IP；模型密钥只记录“已更新”，不记录明文。</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/admin-audit.js"></script>
+</body>
+</html>

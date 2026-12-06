@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>运营后台登录 · 问津教育智能客服</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-login-page">
+  <header class="admin-login-top">
+    <a class="brand" href="index.html" aria-label="问津 · 返回原型索引">
+      <span class="brand-seal">津</span>
+      <span class="brand-text"><strong>问津</strong><span>运营后台</span></span>
+    </a>
+    <nav class="admin-login-top-links">
+      <a href="student-login.html">学员演示</a>
+      <a href="debug.html">调试面板</a>
+      <a href="index.html">原型索引</a>
+    </nav>
+  </header>
+
+  <main class="admin-login-main">
+    <section class="admin-login-hero">
+      <div class="hero-mark">
+        <span class="brand-seal" style="width:46px;height:46px;font-size:23px">津</span>
+        <span>内容 · 流程 · 模型 · 审计</span>
+      </div>
+      <h1>让知识可维护，<br>让回答有依据<span class="gold">。</span></h1>
+      <p class="lede">在同一个后台里维护知识库与 FAQ、编排任务流程、配置模型与降级策略，并沿着 traceId 回看每一次回答的依据。所有发布与配置变更都会留下审计记录。</p>
+      <div class="admin-login-caps">
+        <div class="admin-login-cap"><strong>内容运营</strong><span>知识库草稿、发布版本、FAQ 相似问法与检索测试。</span></div>
+        <div class="admin-login-cap"><strong>流程编排</strong><span>槽位、步骤、API 绑定与写操作确认策略。</span></div>
+        <div class="admin-login-cap"><strong>安全与审计</strong><span>模型密钥掩码、RBAC、权限拒绝与变更留痕。</span></div>
+      </div>
+    </section>
+
+    <section class="admin-login-card" aria-labelledby="admin-login-title">
+      <div class="admin-login-card-head">
+        <h2 id="admin-login-title">登录运营后台</h2>
+        <p>演示账号已预填。切换身份可查看运营、审计与管理员的不同权限边界。</p>
+      </div>
+      <form class="admin-login-card-body" id="admin-login-form">
+        <div class="stack-16">
+          <div class="field">
+            <label class="field-label" for="admin-username">用户名</label>
+            <input class="input" id="admin-username" value="jiangwan" autocomplete="username">
+          </div>
+          <div class="field">
+            <label class="field-label" for="admin-password">密码</label>
+            <input class="input" id="admin-password" type="password" value="demo2026" autocomplete="current-password">
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom:6px">演示身份</div>
+            <div class="role-cards" id="role-cards"></div>
+            <p class="field-help" style="margin-top:6px">角色由后台账号决定；登录密码使用 bcrypt 校验，连续失败 5 次将锁定 15 分钟。</p>
+          </div>
+          <div class="login-error" id="admin-login-error" hidden>
+            <svg class="i i-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <span>请填写用户名与密码</span>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="admin-login-submit" type="button">
+            进入运营后台
+            <svg class="i i-sm" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+          </button>
+          <p class="login-privacy" style="margin-top:0">
+            <svg class="i" aria-hidden="true"><use href="#i-shield"></use></svg>
+            <span>登录失败 5 次将锁定 15 分钟；所有登录与操作都会写入审计日志。</span>
+          </p>
+        </div>
+      </form>
+      <div class="admin-login-card-foot">
+        <span>联调版本 · 2026-12-07</span>
+        <a href="student-login.html">返回学员演示</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/admin-login.js"></script>
+</body>
+</html>

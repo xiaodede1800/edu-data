@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>运营概览 · 问津运营后台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-app" data-page="dashboard" data-title="运营概览">
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="admin-main">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-scroll">
+        <main class="page">
+          <div class="page-head">
+            <div class="page-head-left">
+              <div class="page-kicker"><span class="dot dot-jade"></span>数据截至 2026-12-06 20:45 · 演示数据</div>
+              <h1 class="page-title">运营概览</h1>
+              <p class="page-sub" id="range-desc">近 7 天的会话、任务与检索表现。图表数值可直接读取，亦可展开数据表核对。</p>
+            </div>
+            <div class="page-actions">
+              <div class="seg" id="range-seg" role="group" aria-label="时间范围">
+                <button type="button" data-range="d7" class="is-active">近 7 天</button>
+                <button type="button" data-range="d30">近 30 天</button>
+              </div>
+              <button class="btn btn-quiet btn-sm" id="export-btn">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-download"></use></svg>导出
+              </button>
+              <button class="icon-btn" id="refresh-btn" title="刷新数据" aria-label="刷新数据">
+                <svg class="i" aria-hidden="true"><use href="#i-refresh"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-12">
+            <!-- 自动解决率 -->
+            <section class="panel hero-panel col-5" aria-labelledby="containment-title">
+              <div class="hero-body">
+                <div class="hero-label" id="containment-title">
+                  <svg class="i" aria-hidden="true"><use href="#i-spark"></use></svg>
+                  自动解决率
+                  <span class="badge badge-jade" style="margin-left:auto"><span class="dot"></span>达标</span>
+                </div>
+                <div class="hero-figure">
+                  <span id="containment-value">74.6</span><small>%</small>
+                  <span class="delta" id="containment-delta">+2.8pt</span>
+                </div>
+                <p class="hero-desc" id="containment-desc">未创建工单、未转人工的会话占比 · 近 7 天</p>
+                <div class="target-meter" role="img" aria-label="自动解决率 74.6%，目标 70%">
+                  <span class="fill" id="containment-fill" style="width:74.6%"></span>
+                  <span class="marker" aria-hidden="true"></span>
+                </div>
+                <div class="target-note"><span>目标 ≥ 70%</span><span id="containment-note">较上期 +2.8pt</span></div>
+                <div class="hero-split">
+                  <div class="mini">达标会话<strong id="contained-sessions">9,310</strong></div>
+                  <div class="mini">口径<strong>containment</strong></div>
+                  <div id="hero-spark" aria-hidden="true"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 会话趋势 -->
+            <section class="panel chart-panel col-7" aria-labelledby="trend-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" id="trend-title">会话趋势</h2>
+                  <p class="panel-sub">每日新建会话数 · 单一序列，面积仅作强调</p>
+                </div>
+                <span class="tiny text-3" id="trend-peak">峰值 2,192</span>
+              </div>
+              <div class="panel-body">
+                <div class="chart-host" id="trend-chart" aria-label="每日会话趋势折线图"></div>
+                <div id="trend-table"></div>
+              </div>
+            </section>
+
+            <!-- KPI 条 -->
+            <section class="panel kpi-strip col-12" aria-label="核心指标">
+              <div class="kpi">
+                <div class="kpi-label">会话数</div>
+                <div class="kpi-value" id="kpi-sessions">12,480</div>
+                <div class="kpi-foot"><span class="stat-delta up">+8.4%</span><span id="kpi-spark-sessions"></span></div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">任务完成率</div>
+                <div class="kpi-value" id="kpi-task">86.2<small>%</small></div>
+                <div class="kpi-foot"><span class="stat-delta up">+1.4pt</span><span>进入任务流且符合条件</span></div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">转人工率</div>
+                <div class="kpi-value" id="kpi-handoff">12.4<small>%</small></div>
+                <div class="kpi-foot"><span class="stat-delta down">−0.9pt</span><span>目标 ≤ 15%</span></div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">首字延迟 P95</div>
+                <div class="kpi-value" id="kpi-latency">1.4<small>秒</small></div>
+                <div class="kpi-foot"><span class="stat-delta up">−0.2s</span><span>目标 ≤ 2 秒</span></div>
+              </div>
+            </section>
+
+            <!-- 意图分布 -->
+            <section class="panel col-4" aria-labelledby="intent-title">
+              <div class="panel-head">
+                <div><h2 class="panel-title" id="intent-title">意图分布</h2><p class="panel-sub">按最终意图 · 会话占比</p></div>
+                <button class="btn-link" id="view-all-intents">全部</button>
+              </div>
+              <div class="panel-body"><div id="intent-bars"></div></div>
+            </section>
+
+            <!-- 任务完成 -->
+            <section class="panel col-4" aria-labelledby="task-title">
+              <div class="panel-head">
+                <div><h2 class="panel-title" id="task-title">任务完成率</h2><p class="panel-sub">按任务类型 · 已完成 / 进入流程</p></div>
+              </div>
+              <div class="panel-body"><div id="task-meters"></div></div>
+              <div class="panel-foot"><span class="tiny text-4">退款申请受审批结果影响，单独观察</span></div>
+            </section>
+
+            <!-- 转人工原因 -->
+            <section class="panel col-4" aria-labelledby="handoff-title">
+              <div class="panel-head">
+                <div><h2 class="panel-title" id="handoff-title">转人工原因</h2><p class="panel-sub">近 7 天 · 共 535 次</p></div>
+                <a class="btn-link" href="admin-sessions.html">记录</a>
+              </div>
+              <div class="panel-body"><div id="handoff-bars"></div></div>
+            </section>
+
+            <!-- 首字延迟 -->
+            <section class="panel chart-panel col-5" aria-labelledby="latency-title">
+              <div class="panel-head">
+                <div><h2 class="panel-title" id="latency-title">首字延迟 P95</h2><p class="panel-sub">流式响应首个 delta · 红色虚线为目标阈值</p></div>
+                <span class="badge badge-jade"><span class="dot"></span>优于目标</span>
+              </div>
+              <div class="panel-body">
+                <div class="chart-host" id="latency-chart" aria-label="首字延迟 P95 趋势图"></div>
+                <div class="latency-facts">
+                  <div><span>P50</span><strong>0.9<small>s</small></strong></div>
+                  <div><span>P90</span><strong>1.2<small>s</small></strong></div>
+                  <div><span>P95</span><strong>1.4<small>s</small></strong></div>
+                  <div><span>P99</span><strong>1.9<small>s</small></strong></div>
+                </div>
+                <p class="hint" style="margin-top:8px">样本 12,480 条会话；超过 2 秒的请求占 0.6%。</p>
+                <div id="latency-table"></div>
+              </div>
+            </section>
+
+            <!-- 最近转人工 -->
+            <section class="panel col-7" aria-labelledby="recent-handoff-title">
+              <div class="panel-head">
+                <div><h2 class="panel-title" id="recent-handoff-title">最近转人工</h2><p class="panel-sub">工单创建结果与状态 · 用户标识已脱敏</p></div>
+                <a class="btn-link" href="admin-sessions.html">全部记录</a>
+              </div>
+              <div class="panel-body" style="padding:0">
+                <div class="table-wrap">
+                  <table class="table table-compact">
+                    <thead><tr><th>时间</th><th>用户</th><th>原因</th><th>工单</th><th>结果</th></tr></thead>
+                    <tbody id="recent-handoff-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- 知识命中 -->
+            <section class="panel col-7" aria-labelledby="knowledge-title">
+              <div class="panel-head">
+                <div><h2 class="panel-title" id="knowledge-title">知识命中 Top</h2><p class="panel-sub">FAQ / 知识库被引用次数 · 近 7 天</p></div>
+                <a class="btn-link" href="admin-faq.html">检索测试</a>
+              </div>
+              <div class="panel-body"><div class="top-list" id="knowledge-top"></div></div>
+            </section>
+
+            <!-- 未命中问题 -->
+            <section class="panel col-5" aria-labelledby="unmatched-title">
+              <div class="panel-head">
+                <div><h2 class="panel-title" id="unmatched-title">未命中问题</h2><p class="panel-sub">建议转为 FAQ 草稿，脱敏后人工确认</p></div>
+              </div>
+              <div class="panel-body"><div class="top-list" id="unmatched-list"></div></div>
+              <div class="panel-foot"><span class="tiny text-4">演示环境不写入内容</span><button class="btn-link" id="draft-faq">生成 FAQ 草稿</button></div>
+            </section>
+          </div>
+
+          <p class="hint" style="margin-top:22px">数据口径：会话按会话创建时间统计；自动解决率 = 未创建工单且未转人工的会话 / 总会话；延迟取服务端记录的首 token 时间。演示数据仅用于界面展示。</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/admin-dashboard.js"></script>
+</body>
+</html>

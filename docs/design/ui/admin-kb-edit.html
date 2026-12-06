@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>编辑知识文章 · 问津运营后台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-app" data-page="kb" data-title="编辑文章">
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="admin-main">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-scroll">
+        <main class="page">
+          <div class="page-head edit-head">
+            <div class="page-head-left grow">
+              <div class="page-kicker">
+                <a href="admin-kb.html" style="color:var(--text-3)">知识库</a>
+                <span class="dot-sep"></span>
+                <span id="crumb-category">退款与售后 / 退款流程</span>
+              </div>
+              <input class="edit-title-input" id="article-title" value="退款申请的受理范围与到账时效" aria-label="文章标题">
+              <div class="row wrap" style="gap:8px;margin-top:9px">
+                <span id="article-status"></span>
+                <span class="tag" id="article-version">v3</span>
+                <span id="article-index"></span>
+                <span class="meta-line"><span id="save-state">最后保存 2026-12-06 17:24 · 姜晚</span></span>
+              </div>
+            </div>
+            <div class="page-actions" style="flex-wrap:wrap;justify-content:flex-end">
+              <button class="btn btn-quiet btn-sm" id="preview-btn">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-eye"></use></svg>预览
+              </button>
+              <button class="btn btn-sm" id="save-draft" data-gate="kb.edit" data-gate-label="保存草稿">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-check"></use></svg>保存草稿
+              </button>
+              <button class="btn btn-sm" id="submit-publish" data-gate="kb.edit" data-gate-label="提交发布">提交发布</button>
+              <button class="btn btn-primary btn-sm" id="publish-btn" data-gate="kb.publish" data-gate-label="发布文章">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-upload"></use></svg>发布
+              </button>
+            </div>
+          </div>
+
+          <div class="panel" style="padding:14px 16px;margin-bottom:14px">
+            <div class="meta-strip" style="margin:0">
+              <div class="field">
+                <label class="field-label" for="meta-category">分类</label>
+                <select class="select" id="meta-category">
+                  <option>退款与售后 / 退款流程</option>
+                  <option>退款与售后 / 工单与投诉</option>
+                  <option>课程与班次 / 报名与换班</option>
+                  <option>学习平台</option>
+                  <option>账户与支付</option>
+                  <option>平台规则</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="meta-scope">适用范围</label>
+                <select class="select" id="meta-scope" disabled title="首版仅启用平台范围">
+                  <option>平台范围</option>
+                  <option>机构范围（未启用）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="meta-effective">生效时间</label>
+                <input class="input" id="meta-effective" type="date" value="2026-12-01">
+              </div>
+              <div class="field">
+                <label class="field-label" for="meta-tags">标签</label>
+                <input class="input" id="meta-tags" value="退款, 到账, 政策">
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-layout">
+            <section class="panel editor-panel" aria-label="文章编辑器">
+              <div class="editor-toolbar">
+                <button class="editor-tool" data-format="h2" title="二级标题">H2</button>
+                <button class="editor-tool" data-format="bold" title="加粗"><strong>B</strong></button>
+                <button class="editor-tool" data-format="list" title="无序列表">• 列表</button>
+                <button class="editor-tool" data-format="quote" title="引用">❝ 引用</button>
+                <span class="sep"></span>
+                <button class="editor-tool" data-format="link" title="链接">链接</button>
+                <button class="editor-tool" data-format="table" title="表格">表格</button>
+                <span class="grow"></span>
+                <span class="tiny text-4" id="dirty-indicator" hidden><span class="unsaved-dot"></span>未保存</span>
+              </div>
+              <div class="editor-split">
+                <div class="editor-pane">
+                  <div class="editor-pane-head">
+                    <span>MARKDOWN</span>
+                    <span id="editor-chars">0 字</span>
+                  </div>
+                  <textarea class="editor-area" id="editor" spellcheck="false" aria-label="Markdown 正文"></textarea>
+                </div>
+                <div class="editor-pane preview-pane">
+                  <div class="editor-pane-head">
+                    <span>学员端预览</span>
+                    <span class="badge badge-jade"><span class="dot"></span>实时</span>
+                  </div>
+                  <div class="md-content" id="preview"></div>
+                </div>
+              </div>
+              <div class="editor-foot">
+                <span id="editor-foot-count">0 字 · 约 0 分钟阅读</span>
+                <span>自动保存已关闭 · 保存后写入客服库草稿</span>
+              </div>
+            </section>
+
+            <aside>
+              <section class="panel side-card">
+                <h4>发布信息 <span class="badge badge-gold"><span class="dot"></span><span id="publish-state-text">已发布</span></span></h4>
+                <dl class="publish-kv">
+                  <dt>线上版本</dt><dd id="publish-version">v3</dd>
+                  <dt>索引状态</dt><dd id="publish-index">已索引</dd>
+                  <dt>生效时间</dt><dd>2026-12-01 起</dd>
+                  <dt>发布人</dt><dd>姜晚</dd>
+                  <dt>最近更新</dt><dd>2026-12-06 17:24</dd>
+                </dl>
+                <div class="rule" style="margin:12px 0"></div>
+                <p class="hint">发布后 1 分钟内可被检索；下架或过期条目在下次检索时立即排除。</p>
+              </section>
+
+              <section class="panel side-card">
+                <h4>版本记录 <button class="btn-link" id="open-versions">全部</button></h4>
+                <div id="version-list"></div>
+              </section>
+
+              <section class="panel side-card">
+                <h4>审计</h4>
+                <div class="audit-note">
+                  <svg class="i" aria-hidden="true"><use href="#i-shield"></use></svg>
+                  <span>保存、提交、发布、下架与回滚都会写入审计日志，记录操作人、时间、对象、变更前后摘要与 IP。发布与下架需要平台管理员权限。</span>
+                </div>
+              </section>
+
+              <section class="panel side-card">
+                <h4>危险操作</h4>
+                <p class="hint" style="margin-bottom:9px">下架后线上版本不再参与检索，历史版本仍保留。</p>
+                <button class="btn btn-danger btn-sm btn-block" id="offline-btn" data-gate="kb.publish" data-gate-label="下架文章">下架文章</button>
+              </section>
+            </aside>
+          </div>
+
+          <p class="hint" style="margin-top:20px">正文来自客服库当前编辑内容；正式政策条款由运营提供并审批。预览区只使用当前编辑内容，不会影响线上版本。</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/admin-kb-edit.js"></script>
+</body>
+</html>

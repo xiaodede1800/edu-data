@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>调试面板 · 问津教育智能客服</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/debug.css">
+</head>
+<body class="debug-app">
+  <header class="debug-top">
+    <div class="debug-top-left">
+      <a class="brand" href="index.html" aria-label="返回原型索引">
+        <span class="brand-seal">津</span>
+        <span class="brand-text"><strong>问津</strong><span>调试面板</span></span>
+      </a>
+      <div class="debug-crumb">
+        <span>演示</span><span class="dot-sep"></span><strong>SSE 事件与任务状态</strong>
+        <span class="badge badge-gold badge-square">只读 + 测试发送</span>
+      </div>
+    </div>
+    <div class="debug-top-right">
+      <span class="debug-env"><span class="dot" style="width:5px;height:5px;border-radius:50%;background:var(--jade)"></span>demo · 同源会话</span>
+      <a class="btn btn-ghost btn-sm" href="student.html">
+        <svg class="i i-sm" aria-hidden="true"><use href="#i-message"></use></svg><span>学员视图</span>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="admin-login.html">
+        <svg class="i i-sm" aria-hidden="true"><use href="#i-layout"></use></svg><span>运营后台</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="debug-shell">
+    <!-- 左：会话 / 消息 / 测试发送 -->
+    <aside class="debug-pane debug-left" aria-label="会话与消息">
+      <div class="pane-head">会话与消息 <span class="meta">sessionStorage</span></div>
+      <div class="debug-session-card" id="current-session-card"></div>
+      <div class="debug-session-switch" id="debug-session-options" aria-label="切换调试会话"></div>
+      <div class="debug-subhead"><span>消息</span><span id="message-count">4 条</span></div>
+      <div class="debug-messages" id="debug-messages"></div>
+      <div class="debug-test">
+        <div class="row-between">
+          <span class="tiny text-3">测试发送</span>
+          <span class="seg" id="mode-seg">
+            <button type="button" data-mode="stream" class="is-active">流式</button>
+            <button type="button" data-mode="plain">非流式</button>
+          </span>
+        </div>
+        <div class="row">
+          <input class="input grow" id="test-input" value="帮我看看退款进度" aria-label="测试消息内容">
+          <button class="icon-btn" id="replay-btn" title="重放上一条（新 clientMessageId）" aria-label="重放上一条">
+            <svg class="i" aria-hidden="true"><use href="#i-refresh"></use></svg>
+          </button>
+          <button class="btn btn-primary btn-sm" id="test-send">发送</button>
+        </div>
+        <div class="debug-test-meta">
+          <span>clientMessageId <code id="client-msg-id">c-20261206-0049</code></span>
+          <span>token 校验通过</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 中：事件流 -->
+    <main class="debug-pane debug-center" aria-label="SSE 事件流">
+      <div class="debug-center-head">
+        <div class="debug-center-title">
+          <span class="live-dot" id="live-dot"></span>
+          SSE 事件流
+          <span class="mono tiny text-3" id="stream-ids">message #500130 · trace tr_8f3a91c2e7</span>
+        </div>
+        <div class="debug-center-actions">
+          <button class="icon-btn" id="pause-btn" title="暂停/继续事件流" aria-label="暂停事件流">
+            <svg class="i" aria-hidden="true"><use href="#i-pause"></use></svg>
+          </button>
+          <button class="icon-btn" id="clear-btn" title="清空事件" aria-label="清空事件">
+            <svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>
+          </button>
+        </div>
+      </div>
+      <div class="debug-filterbar" id="event-filters" role="group" aria-label="事件类型筛选"></div>
+      <div class="event-scroll" id="event-scroll"></div>
+    </main>
+
+    <!-- 右：状态 / 引用 / 原始 -->
+    <aside class="debug-pane debug-right" aria-label="状态与原始数据">
+      <div class="debug-tabs" role="tablist" aria-label="调试信息分区">
+        <button class="debug-tab is-active" role="tab" aria-selected="true" data-dtab="state">状态</button>
+        <button class="debug-tab" role="tab" aria-selected="false" data-dtab="refs">引用 <span class="count" id="ref-count">3</span></button>
+        <button class="debug-tab" role="tab" aria-selected="false" data-dtab="raw">原始</button>
+      </div>
+      <div class="debug-tab-body" id="debug-tab-body"></div>
+    </aside>
+  </div>
+
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/debug.js"></script>
+</body>
+</html>

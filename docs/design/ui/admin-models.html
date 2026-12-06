@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>模型配置 · 问津运营后台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-app" data-page="models" data-title="模型配置">
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="admin-main">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-scroll">
+        <main class="page">
+          <div class="page-head">
+            <div class="page-head-left">
+              <div class="page-kicker">系统 <span class="dot-sep"></span> 模型配置</div>
+              <h1 class="page-title">模型配置</h1>
+              <p class="page-sub">聊天、embedding 与 rerank 分开配置，互不假定。密钥只写不读，接口仅返回掩码；安全规则由代码固化，不能被配置覆盖。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-quiet btn-sm" id="test-all">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-refresh"></use></svg>测试全部连接
+              </button>
+              <button class="btn btn-primary btn-sm" id="save-all" data-gate="model.edit" data-gate-label="保存模型配置">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-check"></use></svg>保存配置
+              </button>
+            </div>
+          </div>
+
+          <div class="notice notice-jade" style="margin-bottom:14px" id="model-status-banner">
+            <svg class="i" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+            <div><strong>主模型运行正常 · 混合检索已启用 · 降级策略生效</strong><p>最近一次连通性检查：2026-12-06 20:31 · 聊天模型 812 ms · embedding 46 ms · rerank 38 ms。今日降级 23 次，未影响会话完成率。</p></div>
+          </div>
+
+          <div class="model-layout">
+            <div>
+              <!-- 聊天模型 -->
+              <section class="panel model-card" aria-labelledby="chat-model-title">
+                <div class="model-card-head">
+                  <div class="model-id">
+                    <span class="model-icon"><svg class="i" aria-hidden="true"><use href="#i-spark"></use></svg></span>
+                    <div><h3 id="chat-model-title">聊天模型</h3><p>llm.chat.default · 意图识别 / 槽位抽取 / 回复生成</p></div>
+                  </div>
+                  <span class="badge badge-jade" id="chat-status"><span class="dot"></span>已连接</span>
+                </div>
+                <div class="model-form">
+                  <div class="field"><label class="field-label" for="chat-provider">供应商</label><select class="select" id="chat-provider"><option>Anthropic</option><option>OpenAI 兼容</option><option>本地兼容服务</option></select></div>
+                  <div class="field"><label class="field-label" for="chat-model">模型名称</label><input class="input" id="chat-model" value="claude-sonnet-5-5"></div>
+                  <div class="field field-wide"><label class="field-label" for="chat-base">Base URL</label><input class="input" id="chat-base" value="https://api.anthropic.com"></div>
+                  <div class="field field-wide"><label class="field-label" for="chat-key">API Key</label>
+                    <div class="key-row"><input class="input" id="chat-key" value="sk-ant-••••••••7f2a" readonly><button class="btn btn-sm" id="update-chat-key">更新密钥</button></div>
+                    <span class="field-help">只写不读；更新后仅显示掩码。</span>
+                  </div>
+                  <div class="field"><label class="field-label" for="chat-timeout">超时（毫秒）</label><input class="input" id="chat-timeout" type="number" value="15000"></div>
+                  <div class="field"><label class="field-label" for="chat-temp">温度</label><input class="input" id="chat-temp" type="number" step="0.1" min="0" max="1" value="0.3"></div>
+                  <div class="field"><label class="field-label" for="chat-max">最大输出 token</label><input class="input" id="chat-max" type="number" value="2048"></div>
+                  <div class="field"><label class="field-label" for="chat-context">最大上下文 token</label><input class="input" id="chat-context" type="number" value="8000"></div>
+                  <div class="field field-wide"><label class="field-label" for="chat-fallback">降级模型</label><select class="select" id="chat-fallback"><option>claude-haiku-5-5</option><option>本地兼容服务 · Qwen2.5-14B</option><option>不启用降级</option></select></div>
+                </div>
+                <div class="model-foot">
+                  <span class="meta" id="chat-updated">最后更新 2026-12-06 14:32 · 姜晚</span>
+                  <div class="row-gap">
+                    <button class="btn btn-quiet btn-sm" data-test="chat">测试连接</button>
+                    <button class="btn btn-sm" data-save="chat">保存</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Embedding -->
+              <section class="panel model-card" aria-labelledby="embed-title">
+                <div class="model-card-head">
+                  <div class="model-id">
+                    <span class="model-icon"><svg class="i" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+                    <div><h3 id="embed-title">Embedding 服务</h3><p>llm.embedding.default · 知识库 / FAQ 混合召回</p></div>
+                  </div>
+                  <span class="badge badge-jade" id="embed-status"><span class="dot"></span>已连接</span>
+                </div>
+                <div class="model-form">
+                  <div class="field"><label class="field-label" for="embed-provider">供应商</label><select class="select" id="embed-provider"><option>兼容 OpenAI 协议</option><option>本地兼容服务</option></select></div>
+                  <div class="field"><label class="field-label" for="embed-model">模型名称</label><input class="input" id="embed-model" value="bge-m3"></div>
+                  <div class="field field-wide"><label class="field-label" for="embed-base">Base URL</label><input class="input" id="embed-base" value="http://embedding.internal:8080/v1"></div>
+                  <div class="field field-wide"><label class="field-label" for="embed-key">API Key</label>
+                    <div class="key-row"><input class="input" id="embed-key" value="emb-••••••••c41d" readonly><button class="btn btn-sm" id="update-embed-key">更新密钥</button></div>
+                  </div>
+                  <div class="field"><label class="field-label" for="embed-dim">向量维度</label><input class="input" id="embed-dim" type="number" value="1024"></div>
+                  <div class="field"><label class="field-label" for="embed-timeout">超时（毫秒）</label><input class="input" id="embed-timeout" type="number" value="5000"></div>
+                  <div class="field"><label class="field-label" for="embed-batch">批量大小</label><input class="input" id="embed-batch" type="number" value="32"></div>
+                  <div class="field"><label class="field-label">降级策略</label><div class="input" style="display:flex;align-items:center;color:var(--text-3);font-size:11px">未配置时降级关键词 / BM25</div></div>
+                </div>
+                <div class="model-foot">
+                  <span class="meta">最后更新 2026-11-27 10:04 · 姜晚</span>
+                  <div class="row-gap">
+                    <button class="btn btn-quiet btn-sm" data-test="embed">测试连接</button>
+                    <button class="btn btn-sm" data-save="embed">保存</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Rerank -->
+              <section class="panel model-card" aria-labelledby="rerank-title">
+                <div class="model-card-head">
+                  <div class="model-id">
+                    <span class="model-icon"><svg class="i" aria-hidden="true"><use href="#i-sliders"></use></svg></span>
+                    <div><h3 id="rerank-title">Rerank 服务</h3><p>llm.rerank.default · 知识库片段重排序（可选）</p></div>
+                  </div>
+                  <span class="badge badge-jade" id="rerank-status"><span class="dot"></span>已连接</span>
+                </div>
+                <div class="model-form">
+                  <div class="field"><label class="field-label" for="rerank-provider">供应商</label><select class="select" id="rerank-provider"><option>兼容 OpenAI 协议</option><option>本地兼容服务</option></select></div>
+                  <div class="field"><label class="field-label" for="rerank-model">模型名称</label><input class="input" id="rerank-model" value="bge-reranker-v2-m3"></div>
+                  <div class="field field-wide"><label class="field-label" for="rerank-base">Base URL</label><input class="input" id="rerank-base" value="http://rerank.internal:8080/v1"></div>
+                  <div class="field field-wide"><label class="field-label" for="rerank-key">API Key</label>
+                    <div class="key-row"><input class="input" id="rerank-key" value="rrk-••••••••90bf" readonly><button class="btn btn-sm" id="update-rerank-key">更新密钥</button></div>
+                  </div>
+                  <div class="field"><label class="field-label" for="rerank-top">重排 Top N</label><input class="input" id="rerank-top" type="number" value="5"></div>
+                  <div class="field"><label class="field-label" for="rerank-timeout">超时（毫秒）</label><input class="input" id="rerank-timeout" type="number" value="4000"></div>
+                </div>
+                <div class="model-foot">
+                  <span class="meta">最后更新 2026-11-27 10:06 · 姜晚</span>
+                  <div class="row-gap">
+                    <button class="btn btn-quiet btn-sm" data-test="rerank">测试连接</button>
+                    <button class="btn btn-sm" data-save="rerank">保存</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <aside>
+              <section class="panel side-card">
+                <h4>今日用量 <span class="badge badge-jade"><span class="dot"></span>正常</span></h4>
+                <div class="usage-grid">
+                  <div class="usage-cell"><span>请求数</span><strong>12,480</strong></div>
+                  <div class="usage-cell"><span>Token</span><strong>1.24<small>M</small></strong></div>
+                  <div class="usage-cell"><span>预估成本</span><strong>¥86.40</strong></div>
+                  <div class="usage-cell"><span>降级次数</span><strong>23</strong></div>
+                </div>
+                <p class="hint" style="margin-top:10px">输入 986.4K · 输出 253.6K token。用量按日聚合，不含 embedding 与 rerank 的内部调用。</p>
+              </section>
+
+              <section class="panel side-card">
+                <h4>降级策略</h4>
+                <div class="degrade-row"><span>主模型超时 / 失败</span><strong>claude-haiku-5-5</strong></div>
+                <div class="degrade-row"><span>降级仍失败</span><strong>规则 + FAQ</strong></div>
+                <div class="degrade-row"><span>embedding 不可用</span><strong>关键词 / BM25</strong></div>
+                <div class="degrade-row"><span>连续失败熔断</span><strong>5 次 / 60 秒</strong></div>
+                <p class="hint" style="margin-top:10px">熔断期间快速失败并探活；恢复后自动切回主模型。降级不改变工具白名单与写操作确认。</p>
+              </section>
+
+              <section class="panel side-card">
+                <h4>安全约束</h4>
+                <div class="audit-note">
+                  <svg class="i" aria-hidden="true"><use href="#i-shield"></use></svg>
+                  <span>密钥加密存储，日志不记录明文；后台配置不能覆盖系统提示词中的安全规则、工具白名单与权限边界。所有变更记录操作人、时间与变更项，密钥只记录“已更新”。</span>
+                </div>
+              </section>
+
+              <section class="panel side-card">
+                <h4>用途分配 <span class="tag">P1</span></h4>
+                <div class="degrade-row"><span>意图识别</span><strong>chat.default</strong></div>
+                <div class="degrade-row"><span>槽位抽取</span><strong>chat.default</strong></div>
+                <div class="degrade-row"><span>回复生成</span><strong>chat.default</strong></div>
+                <div class="degrade-row"><span>摘要压缩</span><strong>chat.default</strong></div>
+                <p class="hint" style="margin-top:10px">首版共用一个聊天模型；后续可按用途分别指定并单独降级。</p>
+              </section>
+            </aside>
+          </div>
+
+          <p class="hint" style="margin-top:20px">接口只返回密钥掩码，不包含明文凭据。模型配置变更需平台管理员权限并写入审计日志。</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/admin-models.js"></script>
+</body>
+</html>

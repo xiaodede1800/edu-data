@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>后台账号 · 问津运营后台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-app" data-page="users" data-title="后台账号">
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="admin-main">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-scroll">
+        <main class="page">
+          <div class="page-head">
+            <div class="page-head-left">
+              <div class="page-kicker">系统 <span class="dot-sep"></span> 后台账号</div>
+              <h1 class="page-title">后台账号</h1>
+              <p class="page-sub">管理运营、管理员与审计账号。角色决定可见菜单与可执行操作；账号可绑定 edu-data 职员 ID，用于写操作审计。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary btn-sm" id="new-admin" data-gate="users.manage" data-gate-label="新建后台账号">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-plus"></use></svg>新建账号
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-strip" aria-label="账号统计">
+            <div class="stat"><div class="stat-label">后台账号</div><div class="stat-value">5</div><div class="stat-sub">含 1 个停用账号</div></div>
+            <div class="stat"><div class="stat-label">平台管理员</div><div class="stat-value">1</div><div class="stat-sub">发布 / 下架 / 模型 / 账号</div></div>
+            <div class="stat"><div class="stat-label">运营人员</div><div class="stat-value">3</div><div class="stat-sub">草稿编辑 · 流程测试</div></div>
+            <div class="stat"><div class="stat-label">审计 / 只读</div><div class="stat-value">1</div><div class="stat-sub">指标 · 会话 · 审计</div></div>
+          </div>
+
+          <div class="user-layout">
+            <section class="panel" aria-labelledby="user-table-title">
+              <div class="panel-head">
+                <div><h2 class="panel-title" id="user-table-title">账号列表</h2><p class="panel-sub">停用账号不能登录；登录失败 5 次锁定 15 分钟。</p></div>
+                <span class="badge badge-gold"><span class="dot"></span>账号与角色</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>账号</th><th>角色</th><th>绑定职员</th><th>状态</th><th>最近登录</th><th style="text-align:right">操作</th></tr></thead>
+                  <tbody id="admin-user-body"></tbody>
+                </table>
+              </div>
+              <div class="list-foot">
+                <span>共 5 个账号</span>
+                <span class="tiny text-4">账号变更需管理员权限并写入审计</span>
+              </div>
+            </section>
+
+            <aside>
+              <section class="panel side-card">
+                <h4>角色说明</h4>
+                <div class="role-card ${C.getRole() === 'admin' ? 'is-current' : ''}"><strong>平台管理员</strong><span>全部权限：内容发布、流程发布、模型与密钥、账号管理、审计。</span></div>
+                <div class="role-card ${C.getRole() === 'operator' ? 'is-current' : ''}"><strong>运营人员</strong><span>创建与编辑草稿、提交发布、流程测试、查看指标与脱敏会话。不能发布、下架、回滚或改模型。</span></div>
+                <div class="role-card ${C.getRole() === 'auditor' ? 'is-current' : ''}"><strong>审计 / 只读</strong><span>查看指标、脱敏会话与审计日志；不能编辑内容或配置。</span></div>
+              </section>
+
+              <section class="panel side-card">
+                <h4>权限矩阵</h4>
+                <table class="role-matrix">
+                  <thead><tr><th>能力</th><th>管理员</th><th>运营</th><th>审计</th></tr></thead>
+                  <tbody>
+                    <tr><td>编辑 KB / FAQ 草稿</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
+                    <tr><td>发布 / 下架 / 回滚</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+                    <tr><td>流程编辑 / 测试</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
+                    <tr><td>发布流程</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+                    <tr><td>模型配置</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+                    <tr><td>指标 / 脱敏会话</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+                    <tr><td>审计日志</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+                    <tr><td>后台账号管理</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+                  </tbody>
+                </table>
+              </section>
+
+              <section class="panel side-card">
+                <h4>安全要求</h4>
+                <div class="audit-note">${C.icon('shield')}<span>密码使用强哈希存储；JWT 默认 8 小时过期；登录失败 5 次锁定 15 分钟。绑定职员 ID 后才允许作为 X-Operator-User-Id 写入 edu-data 审计。</span></div>
+              </section>
+            </aside>
+          </div>
+
+          <p class="hint" style="margin-top:20px">密码由 bcrypt 哈希存储；角色变更即时影响菜单与接口权限。</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/admin-users.js"></script>
+</body>
+</html>

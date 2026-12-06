@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>演示登录 · 问津教育智能客服</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/student.css">
+</head>
+<body class="login-page">
+  <header class="login-top">
+    <a class="brand" href="index.html" aria-label="问津 · 返回原型索引">
+      <span class="brand-seal">津</span>
+      <span class="brand-text"><strong>问津</strong><span>教育智能客服</span></span>
+    </a>
+    <nav class="login-top-links" aria-label="辅助导航">
+      <a href="debug.html">调试面板</a>
+      <a href="admin-login.html">运营后台</a>
+      <a href="index.html">原型索引</a>
+    </nav>
+  </header>
+
+  <main class="login-main">
+    <section class="login-hero">
+      <div class="hero-seal" aria-hidden="true">津</div>
+      <h1>灯亮着，<br>问题就有答案<span class="gold">。</span></h1>
+      <p class="hero-lede">问津是教育平台的智能客服。它查课程、看订单、跟学习进度，也能办理退款与售后。所有业务结果都来自实时数据；每一次写操作，都会先向你确认。</p>
+      <div class="hero-note"><span class="dot"></span>演示环境 · 白名单账号 · 数据为虚构样例</div>
+      <div class="login-capabilities">
+        <div class="login-cap"><strong>课程与班次</strong><span>按关键词、分类、学习目标检索在售课程，实时查询名额。</span></div>
+        <div class="login-cap"><strong>订单与学习</strong><span>按订单号、班次查询状态、金额、报名与学习进度。</span></div>
+        <div class="login-cap"><strong>退款与售后</strong><span>多轮收集信息，二次确认后提交申请或创建工单。</span></div>
+      </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-panel-head">
+        <h2 id="login-title">进入演示</h2>
+        <p>选择一个白名单学员。生产环境由受信网关注入身份，不信任客户端传入的用户 ID。</p>
+      </div>
+      <div class="login-panel-body">
+        <div class="field">
+          <label class="field-label" for="demo-code">演示访问码</label>
+          <input class="input" id="demo-code" value="DEMO-2026" autocomplete="off" spellcheck="false">
+          <span class="field-help">请求头 <code style="font-family:var(--font-mono);font-size:10px">X-Demo-Access-Code</code> 校验，缺省值见演示说明。</span>
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="field-label" style="margin-bottom:0;justify-content:space-between">白名单学员 <span class="tiny text-3">3 个可选身份</span></div>
+          <div class="login-users" id="login-users"></div>
+        </div>
+
+        <div class="login-error" id="login-error" hidden>
+          <svg class="i i-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <span>访问码不正确，或所选账号不在白名单内</span>
+        </div>
+
+        <button class="btn btn-primary btn-lg btn-block" id="enter-demo" style="margin-top:18px">
+          进入演示对话
+          <svg class="i i-sm" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+        </button>
+
+        <p class="login-privacy">
+          <svg class="i" aria-hidden="true"><use href="#i-shield"></use></svg>
+          <span>进入即表示知悉：对话内容会用于服务与质量分析。演示数据均为虚构，不包含真实用户信息。</span>
+        </p>
+      </div>
+      <div class="login-panel-foot">
+        <span>联调版本 · 2026-12-07</span>
+        <a href="admin-login.html">进入运营后台</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/student-login.js"></script>
+</body>
+</html>

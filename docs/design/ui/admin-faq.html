@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>FAQ 管理 · 问津运营后台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-app" data-page="faq" data-title="FAQ 管理">
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="admin-main">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-scroll">
+        <main class="page">
+          <div class="page-head">
+            <div class="page-head-left">
+              <div class="page-kicker">内容 <span class="dot-sep"></span> FAQ 管理</div>
+              <h1 class="page-title">FAQ 管理</h1>
+              <p class="page-sub">维护标准问题、相似问法与答案。检索时标准问题与相似问法同等处理，命中不足时转入知识库或澄清。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-quiet btn-sm" id="from-session">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-message"></use></svg>从会话生成
+              </button>
+              <button class="btn btn-quiet btn-sm" id="import-btn">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-upload"></use></svg>导入 CSV
+              </button>
+              <button class="btn btn-quiet btn-sm" id="export-btn">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-download"></use></svg>导出
+              </button>
+              <button class="btn btn-primary btn-sm" id="new-faq" data-gate="faq.edit" data-gate-label="新建 FAQ">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-plus"></use></svg>新建 FAQ
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-strip" aria-label="FAQ 统计">
+            <div class="stat"><div class="stat-label">已发布</div><div class="stat-value">68</div><div class="stat-sub">平台范围 · 生效中</div></div>
+            <div class="stat"><div class="stat-label">草稿</div><div class="stat-value">9</div><div class="stat-sub">3 条待人工确认</div></div>
+            <div class="stat"><div class="stat-label">本周新增</div><div class="stat-value">12</div><div class="stat-sub">含 4 条来自会话</div></div>
+            <div class="stat"><div class="stat-label">FAQ 命中率</div><div class="stat-value">82.3<small>%</small></div><div class="stat-sub">政策类问题 · 近 7 天</div></div>
+          </div>
+
+          <div class="faq-layout">
+            <section class="panel" aria-labelledby="faq-list-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" id="faq-list-title">全部 FAQ</h2>
+                  <p class="panel-sub">同一分类下标准问题重复时会提示；相似问法自动去重。</p>
+                </div>
+                <span class="badge badge-gold"><span class="dot"></span>平台范围</span>
+              </div>
+              <div class="toolbar">
+                <label class="searchbox">
+                  <svg class="i" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <input class="input" id="faq-search" type="search" placeholder="搜索问题或相似问法" aria-label="搜索 FAQ">
+                </label>
+                <select class="select" id="faq-category" aria-label="按分类筛选"></select>
+                <select class="select" id="faq-status" aria-label="按状态筛选">
+                  <option value="all">全部状态</option>
+                  <option value="published">已发布</option>
+                  <option value="draft">草稿</option>
+                  <option value="offline">已下架</option>
+                </select>
+                <span class="grow"></span>
+                <span class="tiny text-4" id="faq-filter-note">10 条示例数据</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>问题 / 相似问法</th><th>分类</th><th>状态</th><th>优先级</th><th>命中</th><th>更新时间</th></tr></thead>
+                  <tbody id="faq-body"></tbody>
+                </table>
+              </div>
+              <div class="list-foot">
+                <span id="faq-count">显示 1–10 条，共 78 条</span>
+                <div class="pager" aria-label="分页">
+                  <button type="button" aria-label="上一页">‹</button>
+                  <button type="button" class="is-current">1</button>
+                  <button type="button">2</button>
+                  <button type="button">3</button>
+                  <button type="button" aria-label="下一页">›</button>
+                </div>
+              </div>
+            </section>
+
+            <aside class="panel retrieval-panel" aria-labelledby="retrieval-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" id="retrieval-title">检索测试</h2>
+                  <p class="panel-sub">发布前验证召回；测试结果不写入线上指标。</p>
+                </div>
+                <span class="badge badge-jade"><span class="dot"></span>混合召回</span>
+              </div>
+              <div class="retrieval-form">
+                <input class="input grow" id="retrieval-input" value="课程可以退费吗" aria-label="检索测试问题">
+                <button class="btn btn-primary btn-sm" id="retrieval-btn">测试</button>
+              </div>
+              <div class="retrieval-results" id="retrieval-results"></div>
+              <div class="threshold-note">
+                召回策略：归一化 → 精确/包含匹配 → 关键词 + 向量混合召回 → 阈值过滤 → Top 3。低于阈值的结果仅展示，不进入回答。
+              </div>
+            </aside>
+          </div>
+
+          <p class="hint" style="margin-top:20px">已发布 FAQ 的编辑会直接生效并写入审计；如需预发布，请先下架为草稿再编辑。从会话生成草稿需要先脱敏并人工确认。</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/admin-faq.js"></script>
+</body>
+</html>

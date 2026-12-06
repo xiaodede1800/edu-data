@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>知识库 · 问津运营后台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-app" data-page="kb" data-title="知识库">
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="admin-main">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-scroll">
+        <main class="page">
+          <div class="page-head">
+            <div class="page-head-left">
+              <div class="page-kicker">内容 <span class="dot-sep"></span> 知识库</div>
+              <h1 class="page-title">知识库</h1>
+              <p class="page-sub">维护平台规则、退款政策与使用指南。线上检索只读取当前发布版本，草稿编辑不会导致内容下线。</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-quiet btn-sm" href="admin-faq.html">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-search"></use></svg>检索测试
+              </a>
+              <a class="btn btn-primary btn-sm" href="admin-kb-edit.html?new=1" data-gate="kb.edit" data-gate-label="新建文章">
+                <svg class="i i-sm" aria-hidden="true"><use href="#i-plus"></use></svg>新建文章
+              </a>
+            </div>
+          </div>
+
+          <div class="stat-strip" aria-label="知识库统计">
+            <div class="stat"><div class="stat-label">文章总数</div><div class="stat-value">42</div><div class="stat-sub">覆盖 5 个一级分类</div></div>
+            <div class="stat"><div class="stat-label">已发布</div><div class="stat-value">31</div><div class="stat-sub">当前线上版本</div></div>
+            <div class="stat"><div class="stat-label">草稿 / 待发布</div><div class="stat-value">9</div><div class="stat-sub">2 篇等待管理员发布</div></div>
+            <div class="stat"><div class="stat-label">索引异常</div><div class="stat-value" style="color:var(--rose)">1</div><div class="stat-sub">检索时跳过，可重试</div></div>
+          </div>
+
+          <div class="kb-layout">
+            <aside class="panel category-panel" aria-label="知识分类">
+              <div class="category-head">
+                <h3>分类</h3>
+              </div>
+              <div class="category-list" id="category-list"></div>
+              <p class="category-note">首版仅启用平台级分类。机构级字段已保留，待机构上下文定义后开放。</p>
+            </aside>
+
+            <section class="panel" aria-labelledby="kb-list-title">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" id="kb-list-title">全部文章</h2>
+                  <p class="panel-sub">编辑草稿与线上版本分离；发布后 1 分钟内可被检索。</p>
+                </div>
+                <span class="badge badge-gold"><span class="dot"></span>平台范围</span>
+              </div>
+              <div class="toolbar">
+                <label class="searchbox">
+                  <svg class="i" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <input class="input" id="kb-search" type="search" placeholder="搜索标题、标签或分类" aria-label="搜索知识库文章">
+                </label>
+                <select class="select" id="kb-status" aria-label="按状态筛选">
+                  <option value="all">全部状态</option>
+                  <option value="published">已发布</option>
+                  <option value="draft">草稿</option>
+                  <option value="submitted">待发布</option>
+                  <option value="offline">已下架</option>
+                </select>
+                <select class="select" aria-label="适用范围" disabled title="首版仅启用平台范围">
+                  <option>平台范围</option>
+                </select>
+                <span class="grow"></span>
+                <span class="tiny text-4" id="kb-filter-note">共 10 条示例数据</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table kb-table">
+                  <thead>
+                    <tr><th>标题 / 分类</th><th>状态</th><th>版本</th><th>索引</th><th>更新时间</th><th style="text-align:right">操作</th></tr>
+                  </thead>
+                  <tbody id="kb-body"></tbody>
+                </table>
+              </div>
+              <div class="list-foot">
+                <span id="kb-count">显示 1–10 条，共 42 条</span>
+                <div class="pager" aria-label="分页">
+                  <button type="button" aria-label="上一页">‹</button>
+                  <button type="button" class="is-current">1</button>
+                  <button type="button">2</button>
+                  <button type="button">3</button>
+                  <button type="button">4</button>
+                  <button type="button">5</button>
+                  <button type="button" aria-label="下一页">›</button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <p class="hint" style="margin-top:20px">正式政策条款由运营提供并经平台审批。索引异常的文章仍保留发布状态，但检索时会跳过。</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/admin-kb.js"></script>
+</body>
+</html>

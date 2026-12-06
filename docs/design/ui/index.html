@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>问津 · 教育智能客服 UI 原型</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/index.css">
+</head>
+<body class="index-page">
+  <header class="idx-nav">
+    <a class="brand" href="index.html" aria-label="问津 · 教育智能客服原型">
+      <span class="brand-seal">津</span>
+      <span class="brand-text"><strong>问津</strong><span>教育智能客服</span></span>
+    </a>
+    <nav class="idx-nav-links" aria-label="原型导航">
+      <a href="student-login.html">学员端</a>
+      <a href="debug.html">调试面板</a>
+      <a href="admin-login.html">运营后台</a>
+      <a href="#pages">页面地图</a>
+      <a class="idx-nav-cta" href="student-login.html">进入原型</a>
+    </nav>
+  </header>
+
+  <main class="idx-container">
+    <section class="idx-hero">
+      <div class="idx-hero-copy">
+        <div class="idx-kicker"><span class="line"></span>教育智能客服系统 · 界面原型 v1.0</div>
+        <h1 class="idx-title">灯亮着，<br>问题就有答案<span class="gold">。</span></h1>
+        <p class="idx-lede">问津是教育平台的智能客服。它把能自动处理的交给系统，把必须人工的通过工单接住；运营在后台维护知识、流程与模型，让每一次回答都有依据。</p>
+        <div class="idx-actions">
+          <a class="btn btn-primary btn-lg" href="student-login.html">
+            进入学员端
+            <svg class="i i-sm" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="btn btn-lg" href="admin-login.html">
+            打开运营后台
+            <svg class="i i-sm" aria-hidden="true"><use href="#i-layout"></use></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="debug.html">调试面板</a>
+        </div>
+        <div class="idx-meta">
+          <div class="idx-stat"><strong>3</strong><span>界面：学员 / 调试 / 运营</span></div>
+          <div class="idx-stat"><strong>14</strong><span>可跳转页面</span></div>
+          <div class="idx-stat"><strong>34</strong><span>条验收场景对照</span></div>
+        </div>
+      </div>
+
+      <div class="idx-art" aria-label="界面预览">
+        <article class="artifact art-chat">
+          <div class="art-head">
+            <span class="art-seal">津</span>
+            <span class="art-head-text"><strong>问津 · 智能助手</strong><span>学员对话 · 退款申请</span></span>
+            <span class="badge badge-jade"><span class="dot"></span>在线</span>
+          </div>
+          <div class="art-body">
+            <div class="mini-msg user">孩子春季时间冲突了，这门课想申请退款。</div>
+            <div class="mini-msg assistant"><span class="mini-avatar">津</span><span>可以。已核对订单 <b>ORD202601010001</b>，当前没有处理中的申请，可退 <span class="gold">¥3,999.00</span>。</span></div>
+            <div class="mini-confirm">
+              <div class="mini-row"><span>退款类型</span><b>时间冲突</b></div>
+              <div class="mini-row"><span>课程 / 班次</span><b>高考数学 · 春季 1 班</b></div>
+              <div class="mini-row"><span>申请金额</span><span class="amount">¥3,999.00</span></div>
+              <div class="mini-actions"><button class="mini-btn" tabindex="-1">取消</button><button class="mini-btn primary" tabindex="-1">确认提交</button></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="artifact art-event">
+          <div class="art-head">
+            <span class="art-head-text" style="display:flex;align-items:center;gap:6px">
+              <svg class="i i-sm" style="color:var(--gold)" aria-hidden="true"><use href="#i-terminal"></use></svg>
+              <strong>SSE 事件流</strong>
+            </span>
+            <span class="tiny mono" style="color:var(--text-4)">trace tr_8f3a…</span>
+          </div>
+          <div class="art-body">
+            <div class="mini-event"><span class="t">20:44:01</span><span class="tag-e meta">meta</span><span class="s">message #500130 · 已连接</span></div>
+            <div class="mini-event"><span class="t">20:44:01</span><span class="tag-e state">state</span><span class="s">refund_request · collecting</span></div>
+            <div class="mini-event"><span class="t">20:44:02</span><span class="tag-e action">action</span><span class="s">refund.eligibility → ¥3,999</span></div>
+            <div class="mini-event"><span class="t">20:44:02</span><span class="tag-e delta">delta</span><span class="s">请确认退款申请摘要…</span></div>
+            <div class="mini-event"><span class="t">20:44:02</span><span class="tag-e done">done</span><span class="s">finishReason=stop · 1,284 tokens</span></div>
+          </div>
+        </article>
+
+        <article class="artifact art-metric">
+          <div class="art-body">
+            <div class="mini-kpi-label"><svg class="i" aria-hidden="true"><use href="#i-spark"></use></svg>自动解决率 · 近 7 天</div>
+            <div class="mini-kpi-value">74.6<small>%</small><span class="delta">+2.8pt</span></div>
+            <div class="mini-kpi-meter"><span></span></div>
+            <div class="mini-kpi-foot"><span>目标 ≥ 70%</span><span>未转人工 · 未创建工单</span></div>
+            <div class="mini-kpi-spark">
+              <svg viewBox="0 0 240 34" width="100%" height="34" aria-hidden="true">
+                <polyline points="2,28 40,26 78,24 116,25 154,20 192,18 232,11" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+                <circle cx="232" cy="11" r="2.5" fill="var(--gold)"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+        <span class="idx-art-caption">演示数据。真实业务查询来自 edu-data，写操作必须二次确认。</span>
+      </div>
+    </section>
+
+    <section class="idx-section" id="entries">
+      <div class="idx-section-head">
+        <div>
+          <div class="idx-section-kicker"><span class="dot dot-gold"></span>三个界面，一条服务链路</div>
+          <h2 class="idx-section-title">从一句提问，到一次可追踪的处理</h2>
+        </div>
+        <p class="idx-section-sub">学员端只展示服务结果；调试面板展示意图、槽位与事件；运营后台负责内容、流程、模型与审计。</p>
+      </div>
+      <div class="idx-entries">
+        <a class="idx-entry" href="student-login.html">
+          <span class="idx-entry-icon"><svg class="i i-lg" aria-hidden="true"><use href="#i-message"></use></svg></span>
+          <h3>学员端 · 对话与服务</h3>
+          <p>用自然语言完成课程咨询、订单查询、学习进度、退款申请与工单转交。支持流式回复、业务对象卡片、二次确认与满意度。</p>
+          <div class="idx-entry-links">
+            <span>演示登录</span><span>欢迎态</span><span>退款确认</span><span>转人工</span>
+          </div>
+          <span class="idx-entry-cta">进入学员端 <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+        </a>
+        <a class="idx-entry" href="debug.html">
+          <span class="idx-entry-icon"><svg class="i i-lg" aria-hidden="true"><use href="#i-terminal"></use></svg></span>
+          <h3>调试面板 · 研发视图</h3>
+          <p>附着到当前会话，查看意图置信度、槽位、任务栈、SSE 事件时间线与脱敏原始响应。可测试发送与重放，不绕过确认。</p>
+          <div class="idx-entry-links">
+            <span>正常回合</span><span>上游超时</span><span>事件筛选</span><span>原始响应</span>
+          </div>
+          <span class="idx-entry-cta">打开调试面板 <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+        </a>
+        <a class="idx-entry" href="admin-login.html">
+          <span class="idx-entry-icon"><svg class="i i-lg" aria-hidden="true"><use href="#i-layout"></use></svg></span>
+          <h3>运营后台 · 内容与治理</h3>
+          <p>维护知识库、FAQ、任务流程、模型与密钥，查看指标、脱敏会话与审计日志。角色决定可见菜单与发布权限。</p>
+          <div class="idx-entry-links">
+            <span>指标概览</span><span>知识库</span><span>FAQ</span><span>流程</span><span>模型</span><span>审计</span>
+          </div>
+          <span class="idx-entry-cta">进入运营后台 <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="idx-section" id="pages">
+      <div class="idx-section-head">
+        <div>
+          <div class="idx-section-kicker"><span class="dot dot-gold"></span>页面地图</div>
+          <h2 class="idx-section-title">14 个页面，全部可跳转</h2>
+        </div>
+        <p class="idx-section-sub">页面间使用相对链接，可直接以静态文件打开，也可用本地 HTTP 服务浏览。截图见 <span class="mono" style="color:var(--text-3)">screenshots/</span>。</p>
+      </div>
+      <div class="idx-map">
+        <div class="idx-map-group">
+          <h4><svg class="i" aria-hidden="true"><use href="#i-message"></use></svg>学员体验</h4>
+          <div class="idx-map-list">
+            <div class="idx-map-item"><a href="student-login.html">演示登录</a><span>白名单 + access code</span></div>
+            <div class="idx-map-item"><a href="student.html">对话页</a><span>默认退款确认态</span></div>
+            <div class="idx-map-item"><a href="student.html?state=welcome">欢迎空态</a><span>快捷入口与隐私提示</span></div>
+            <div class="idx-map-item"><a href="student.html?state=course">课程咨询</a><span>课程卡与班次</span></div>
+            <div class="idx-map-item"><a href="student.html?state=handoff">已转人工</a><span>工单结果卡</span></div>
+            <div class="idx-map-item"><a href="student.html?state=feedback">满意度</a><span>自动打开评分弹窗</span></div>
+          </div>
+        </div>
+        <div class="idx-map-group">
+          <h4><svg class="i" aria-hidden="true"><use href="#i-terminal"></use></svg>研发调试</h4>
+          <div class="idx-map-list">
+            <div class="idx-map-item"><a href="debug.html">调试面板</a><span>SSE / 状态 / 原始</span></div>
+            <div class="idx-map-item"><a href="debug.html" data-note="点击左侧第二个会话">上游超时回合</a><span>error 事件与重试提示</span></div>
+            <div class="idx-map-item"><a href="student.html">学员视图</a><span>与调试面板共享会话</span></div>
+            <div class="idx-map-item"><a href="admin-login.html">管理员登录</a><span>P1：查看服务端 trace</span></div>
+          </div>
+        </div>
+        <div class="idx-map-group">
+          <h4><svg class="i" aria-hidden="true"><use href="#i-layout"></use></svg>运营后台</h4>
+          <div class="idx-map-list">
+            <div class="idx-map-item"><a href="admin-login.html">后台登录</a><span>管理员 / 运营 / 审计</span></div>
+            <div class="idx-map-item"><a href="admin-dashboard.html">运营概览</a><span>指标与趋势</span></div>
+            <div class="idx-map-item"><a href="admin-kb.html">知识库</a><span>分类、状态、版本</span></div>
+            <div class="idx-map-item"><a href="admin-kb-edit.html">文章编辑</a><span>草稿 / 实时预览 / 发布</span></div>
+            <div class="idx-map-item"><a href="admin-faq.html">FAQ 管理</a><span>检索测试与 CSV 导入</span></div>
+            <div class="idx-map-item"><a href="admin-flows.html">任务流程</a><span>槽位 / 步骤 / 测试模式</span></div>
+            <div class="idx-map-item"><a href="admin-models.html">模型配置</a><span>密钥掩码与降级</span></div>
+            <div class="idx-map-item"><a href="admin-sessions.html">会话与轨迹</a><span>trace 与脱敏会话</span></div>
+            <div class="idx-map-item"><a href="admin-audit.html">审计日志</a><span>变更前后 diff</span></div>
+            <div class="idx-map-item"><a href="admin-users.html">后台账号</a><span>RBAC 与权限矩阵</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="idx-section" id="design">
+      <div class="idx-section-head">
+        <div>
+          <div class="idx-section-kicker"><span class="dot dot-gold"></span>设计基调</div>
+          <h2 class="idx-section-title">墨蓝、月白与一盏灯</h2>
+        </div>
+        <p class="idx-section-sub">教育产品的深夜陪伴感：深色墨蓝承托内容，月白保证长文可读，灯光金只用于品牌、确认与关键动作。</p>
+      </div>
+      <div class="idx-design">
+        <div>
+          <div class="palette-row">
+            <div class="swatch"><div class="swatch-chip" style="background:#0a1522"></div><div class="swatch-name">墨</div><div class="swatch-hex">#0A1522</div></div>
+            <div class="swatch"><div class="swatch-chip" style="background:#0f1f31"></div><div class="swatch-name">夜蓝</div><div class="swatch-hex">#0F1F31</div></div>
+            <div class="swatch"><div class="swatch-chip" style="background:#ebe5d8"></div><div class="swatch-name">月白</div><div class="swatch-hex">#EBE5D8</div></div>
+            <div class="swatch"><div class="swatch-chip" style="background:#e8b45f"></div><div class="swatch-name">灯金</div><div class="swatch-hex">#E8B45F</div></div>
+            <div class="swatch"><div class="swatch-chip" style="background:#6fbca5"></div><div class="swatch-name">青玉</div><div class="swatch-hex">#6FBCA5</div></div>
+            <div class="swatch"><div class="swatch-chip" style="background:#e08078"></div><div class="swatch-name">朱砂</div><div class="swatch-hex">#E08078</div></div>
+          </div>
+          <div class="type-specimens">
+            <div class="type-row"><span class="label">展示 / 标题</span><span class="sample-serif">问津 · 灯下问答</span></div>
+            <div class="type-row"><span class="label">界面 / 正文</span><span class="sample-sans">课程、订单、学习进度与售后，都可以直接问我；涉及退款或工单，我会先展示摘要，等你确认。</span></div>
+            <div class="type-row"><span class="label">数据 / 代码</span><span class="sample-mono">tr_8f3a91c2e7 · refund_request · 0.94</span></div>
+          </div>
+        </div>
+        <div class="design-notes">
+          <div class="design-note">
+            <h4>视觉概念</h4>
+            <p>「夜读书桌」：深墨蓝是桌面，月白是纸，灯光金是唯一的方向光。用细线与档案式分栏组织信息，避免把每个区块都做成同一种圆角卡片。</p>
+          </div>
+          <div class="design-note">
+            <h4>动效原则</h4>
+            <p>只在关键处动：印章落款、页面载入的一次上浮、流式光标与回答中的三点等待。所有动效遵循 prefers-reduced-motion。</p>
+            <div class="motion-demo">
+              <span class="tiny text-3">正在组织回答</span>
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="caret" style="width:6px;height:13px;margin-left:auto"></span>
+            </div>
+          </div>
+          <div class="design-note">
+            <h4>数据可视化</h4>
+            <p>单系列为主：面积图、P95 折线与单色排序条；网格为实线细线，数值直接标注，并提供可展开数据表。状态色只表达状态，不充当系列色。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="idx-footer">
+    <span>问津 · 教育智能客服界面原型 · 2026-12-06 · 演示数据均为虚构</span>
+    <div class="idx-footer-links">
+      <a href="student-login.html">学员端</a>
+      <a href="debug.html">调试面板</a>
+      <a href="admin-login.html">运营后台</a>
+      <a href="#design">设计基调</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+</body>
+</html>

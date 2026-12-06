@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0B1624"/>
+  <rect x="8" y="8" width="48" height="48" rx="8" fill="none" stroke="#E8B45F" stroke-opacity=".55"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Noto Serif SC, Songti SC, serif" font-size="30" fill="#E8B45F">津</text>
+</svg>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>问津 · 学员对话 | 教育智能客服原型</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/student.css">
+</head>
+<body class="student-app">
+  <a class="skip-link" href="#composer-input">跳到输入框</a>
+  <div class="student-shell">
+    <aside class="s-rail" aria-label="会话列表">
+      <a class="brand" href="index.html" aria-label="返回原型索引">
+        <span class="brand-seal">津</span>
+        <span class="brand-text"><strong>问津</strong><span>教育智能客服</span></span>
+      </a>
+      <button class="new-session" id="new-session">
+        <svg class="i i-sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+        新建会话
+      </button>
+      <div class="rail-heading"><span>最近会话</span><span id="session-count">4</span></div>
+      <nav class="session-list" id="session-list" aria-label="最近会话"></nav>
+      <p class="rail-note">会话默认保留 30 天。刷新或重新打开页面后，未结束的会话可以继续。</p>
+      <div class="rail-foot">
+        <button class="user-card" id="switch-user" title="切换演示身份">
+          <span class="avatar" id="rail-avatar">林</span>
+          <span class="user-card-text">
+            <strong id="rail-name">林知夏</strong>
+            <span id="rail-meta">高三 · 学员 1001</span>
+          </span>
+          <svg class="i i-sm" aria-hidden="true"><use href="#i-sliders"></use></svg>
+        </button>
+        <div class="rail-links">
+          <a href="debug.html">调试视图</a>
+          <a href="admin-login.html">运营后台</a>
+          <a href="index.html">原型索引</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="s-main">
+      <header class="s-head">
+        <div class="s-head-left">
+          <span class="assistant-seal" aria-hidden="true">津</span>
+          <div class="s-head-info">
+            <div class="s-title">
+              问津 · 智能助手
+              <span class="badge badge-jade" id="agent-status"><span class="dot"></span>在线</span>
+            </div>
+            <div class="s-sub">课程、订单、学习进度与售后，都可以问我</div>
+          </div>
+        </div>
+        <div class="s-head-actions">
+          <a class="btn btn-ghost btn-sm" href="debug.html" title="打开调试视图">
+            <svg class="i i-sm" aria-hidden="true"><use href="#i-terminal"></use></svg><span>调试视图</span>
+          </a>
+          <button class="btn btn-quiet btn-sm" id="handoff">
+            <svg class="i i-sm" aria-hidden="true"><use href="#i-phone"></use></svg><span>转人工</span>
+          </button>
+          <button class="btn btn-quiet btn-sm" id="end-session">
+            <svg class="i i-sm" aria-hidden="true"><use href="#i-check-circle"></use></svg><span>结束会话</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat" id="chat">
+          <div class="date-divider" id="date-divider">今天 20:28</div>
+          <div id="messages" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <footer class="composer-wrap">
+        <div class="quick-replies" id="quick-replies" aria-label="快捷回复"></div>
+        <div class="composer" id="composer">
+          <button class="icon-btn" id="attach" title="本期演示暂不支持文件消息" aria-label="添加附件">
+            <svg class="i" aria-hidden="true"><use href="#i-paperclip"></use></svg>
+          </button>
+          <label class="sr-only" for="composer-input">输入消息</label>
+          <textarea id="composer-input" rows="1" maxlength="2000" placeholder="输入你的问题，例如：帮我查一下订单 ORD202601010001"></textarea>
+          <button class="icon-btn" id="biz-object" title="发送业务对象卡片" aria-label="发送业务对象卡片">
+            <svg class="i" aria-hidden="true"><use href="#i-card"></use></svg>
+          </button>
+          <button class="send-btn" id="send-btn" aria-label="发送消息">
+            <svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>
+          </button>
+        </div>
+        <div class="composer-hint">
+          <span>Enter 发送 · Shift + Enter 换行</span>
+          <span>对话会用于服务与质量分析</span>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="s-side" aria-label="会话档案">
+      <div class="side-head">
+        会话档案
+        <span class="badge badge-jade" id="session-state"><span class="dot"></span>进行中</span>
+      </div>
+      <div class="profile-card">
+        <span class="avatar" id="side-avatar">林</span>
+        <div class="profile-info">
+          <strong id="side-name">林知夏</strong>
+          <span id="side-meta">高三 · 学员 1001 · 杭州</span>
+        </div>
+      </div>
+
+      <section class="side-block">
+        <h4><svg class="i" aria-hidden="true"><use href="#i-flag"></use></svg>当前事项</h4>
+        <div class="task-mini" id="task-mini"></div>
+      </section>
+
+      <section class="side-block">
+        <h4><svg class="i" aria-hidden="true"><use href="#i-link"></use></svg>关联记录</h4>
+        <a class="record-row" href="#" data-side-order>订单 ORD202601010001 <span>已支付</span></a>
+        <a class="record-row" href="#" data-side-cohort>高考数学冲刺班 · 1 班 <span>已报名</span></a>
+      </section>
+
+      <section class="side-block" id="side-sources">
+        <h4><svg class="i" aria-hidden="true"><use href="#i-book"></use></svg>本次参考</h4>
+        <button class="source-row" data-ref-kb>
+          <svg class="i" aria-hidden="true"><use href="#i-book"></use></svg>
+          <span><b>退款申请的受理范围与到账时效</b>知识库 · v3 · 12-06 更新</span>
+        </button>
+        <button class="source-row" data-ref-faq>
+          <svg class="i" aria-hidden="true"><use href="#i-message"></use></svg>
+          <span><b>退款多久能到账？</b>FAQ · 命中 0.91</span>
+        </button>
+      </section>
+
+      <div class="help-card" id="help-card">
+        <h4 id="help-title">需要人工协助？</h4>
+        <p id="help-desc">如果系统无法解决问题，可以转接人工并创建售后工单。</p>
+        <button class="btn btn-quiet btn-sm" id="handoff-2">
+          <svg class="i i-sm" aria-hidden="true"><use href="#i-phone"></use></svg>
+          转接人工客服
+        </button>
+      </div>
+
+      <div class="side-foot">
+        <div>CS202612060001</div>
+        <div>只保存会话、任务与审计所需引用，不复制订单、支付和学习明细。</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="sr-only" id="live-region" aria-live="polite"></div>
+  <div class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/student.js"></script>
+</body>
+</html>
